@@ -10,7 +10,7 @@ export default function RootLayout({
   return (
     <SidebarProvider>
       <AppSidebar/>
-      <SidebarInset>
+      <SidebarInset className="bg-[#FAFAFA]">
         <Header/> 
         {children}
       </SidebarInset>

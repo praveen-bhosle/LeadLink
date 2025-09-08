@@ -1,5 +1,5 @@
 import { GalleryVerticalEnd } from "lucide-react"
-import { RegisterForm } from "@/src/components/signup-form"
+import { RegisterForm } from "./signup-form"
 
 export default function LoginPage() {
   return (

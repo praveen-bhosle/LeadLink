@@ -1,19 +1,19 @@
 "use client" 
 
 import { cn } from "@/lib/utils"
-import { Button } from "./ui/button"
+import { Button } from "@/src/components/ui/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "./ui/card"
-import { Input } from "./ui/input"
-import { Label } from "./ui/label"
+} from "@/src/components/ui/card" 
+import { Input } from "@/src/components/ui/input"
+import { Label } from "@/src/components/ui/label"
 import { FormEvent } from "react"
-import { FormSubmit } from "../utils/FormSubmit"
-import { authClient } from "../lib/auth-client"
+import { FormSubmit } from "@/src/utils/FormSubmit"
+import { authClient } from "@/src/lib/auth-client"
 //import { useRouter } from "next/navigation"
 
 export function RegisterForm({

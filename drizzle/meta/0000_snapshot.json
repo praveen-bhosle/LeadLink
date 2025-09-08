@@ -1,5 +1,5 @@
 {
-  "id": "731e1395-7999-42c0-b6cc-2b2e05bf4071",
+  "id": "28ab0670-5e2c-4ba4-8b5f-f1147d8aa77c",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -116,7 +116,7 @@
       "columns": {
         "id": {
           "name": "id",
-          "type": "text",
+          "type": "serial",
           "primaryKey": true,
           "notNull": true
         },
@@ -157,7 +157,15 @@
       "indexes": {},
       "foreignKeys": {},
       "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
+      "uniqueConstraints": {
+        "campaign_name_unique": {
+          "name": "campaign_name_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "name"
+          ]
+        }
+      },
       "policies": {},
       "checkConstraints": {},
       "isRLSEnabled": false
@@ -166,15 +174,21 @@
       "name": "campaign_to_lead",
       "schema": "",
       "columns": {
+        "id": {
+          "name": "id",
+          "type": "serial",
+          "primaryKey": false,
+          "notNull": true
+        },
         "campaign_id": {
           "name": "campaign_id",
-          "type": "text",
+          "type": "serial",
           "primaryKey": false,
           "notNull": true
         },
         "lead_id": {
           "name": "lead_id",
-          "type": "text",
+          "type": "serial",
           "primaryKey": false,
           "notNull": true
         }
@@ -228,7 +242,7 @@
       "columns": {
         "id": {
           "name": "id",
-          "type": "text",
+          "type": "serial",
           "primaryKey": true,
           "notNull": true
         },

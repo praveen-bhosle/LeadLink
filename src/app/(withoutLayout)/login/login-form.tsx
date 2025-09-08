@@ -1,19 +1,19 @@
 "use client" 
 
 import { cn } from "@/lib/utils"
-import { Button } from "./ui/button"
+import { Button } from "../../../components/ui/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "./ui/card"
-import { Input } from "./ui/input"
-import { Label } from "./ui/label"
+} from "../../../components/ui/card"
+import { Input } from "../../../components/ui/input"
+import { Label } from "../../../components/ui/label"
 import { FormEvent } from "react"
-import { authClient } from "../lib/auth-client"
-import { FormSubmit } from "../utils/FormSubmit"
+import { authClient } from "../../../lib/auth-client"
+import { FormSubmit } from "../../../utils/FormSubmit"
 
 
 export function LoginForm({

@@ -1,13 +1,14 @@
 import { db } from "./instance.js";
 import {seed} from 'drizzle-seed' ; 
-import { campaign, campaignToLead, lead } from "./schema.js";
+import { campaign, campaignToLead, lead  } from "./schema.js";
 
 async function seedDB() { 
-    //await seed(db,{campaign},{count:100}) ; 
-    //await seed(db,{lead},{count:100}) ; 
+
+    await seed(db, {campaign}, { count: 100 });
+    await seed(db,{lead},{count:1000})  ; 
     const campaignList = await db.select().from(campaign) ; 
     const leadList = await db.select().from(lead) ;
-    const campaignToLeadRows : {campaignId : string , leadId : string }[]  = [] ; 
+    const campaignToLeadRows : {campaignId : number , leadId : number }[]  = [] ; 
     for(let i = 0 ; i < 2000 ; i++ ) { 
         console.log(i) ;
         const randonCampaign = campaignList[Math.floor(Math.random()*campaignList.length)] ;
@@ -18,6 +19,7 @@ async function seedDB() {
     }
     console.log('x'); 
     await db.insert(campaignToLead).values(campaignToLeadRows) ; 
+    console.log('x'); 
 }
 
 seedDB() ;

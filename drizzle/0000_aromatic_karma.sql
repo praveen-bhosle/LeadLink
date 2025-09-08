@@ -17,22 +17,24 @@ CREATE TABLE "account" (
 );
 --> statement-breakpoint
 CREATE TABLE "campaign" (
-	"id" text PRIMARY KEY NOT NULL,
+	"id" serial PRIMARY KEY NOT NULL,
 	"name" text NOT NULL,
 	"description" text,
 	"status" "campaign_status",
 	"created_at" timestamp DEFAULT now() NOT NULL,
-	"updated_at" timestamp DEFAULT now() NOT NULL
+	"updated_at" timestamp DEFAULT now() NOT NULL,
+	CONSTRAINT "campaign_name_unique" UNIQUE("name")
 );
 --> statement-breakpoint
 CREATE TABLE "campaign_to_lead" (
-	"campaign_id" text NOT NULL,
-	"lead_id" text NOT NULL,
+	"id" serial NOT NULL,
+	"campaign_id" serial NOT NULL,
+	"lead_id" serial NOT NULL,
 	CONSTRAINT "campaign_to_lead_lead_id_campaign_id_pk" PRIMARY KEY("lead_id","campaign_id")
 );
 --> statement-breakpoint
 CREATE TABLE "lead" (
-	"id" text PRIMARY KEY NOT NULL,
+	"id" serial PRIMARY KEY NOT NULL,
 	"name" text NOT NULL,
 	"linkedin_url" text NOT NULL,
 	"job_title" text,

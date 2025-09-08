@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 
 import { SearchForm } from "@/components/search-form"
@@ -23,24 +25,28 @@ const data = {
       title: "Overview",
       url: "#",
       items: [
-        {
+        {  
+          id : 1 ,
           title: "Dashboard",
           url: "/dashboard",
-          isActive : true 
         },
-        {
+        { 
+          id : 2 , 
           title: "Leads",
           url: "/leads",
         },
         {
+          id : 3 ,
           title: "Campaign",
           url: "/campaign",
         },
         {
+          id : 4 ,
           title : "Messages" , 
           url: "#"
         },
         {
+          id : 5 ,
           title : "Linkedin Accounts" , 
           url : "#"
         }
@@ -51,6 +57,7 @@ const data = {
       url: "#",
       items: [
         {
+          id : 6 ,
           title: "Settings and Billing",
           url: "#",
         }
@@ -61,19 +68,26 @@ const data = {
       url: "#",
       items: [
         {
+          id : 7 ,
           title: "Activity logs",
           url: "#",
         },
         {
+          id : 8 , 
           title: "User logs",
           url: "#",
         },
       ],
     },
-  ],
+  ] 
 }
 
+
+
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  
+  const [current ,setCurrent ] = React.useState(1) ; 
+
   return (
     <Sidebar {...props}>
       <SidebarHeader>
@@ -92,8 +106,8 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               <SidebarMenu>
                 {item.items.map((item) => (
                   <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton asChild isActive={item.isActive}>
-                      <a href={item.url}>{item.title}</a>
+                    <SidebarMenuButton asChild isActive={ current === item.id  }>
+                      <a href={item.url} onClick={ () => {setCurrent(item.id)}}>{item.title}</a>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}

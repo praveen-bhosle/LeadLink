@@ -1,6 +1,7 @@
 
 import { relations, sql } from "drizzle-orm";
-import { pgTable, text, timestamp, boolean , pgEnum , primaryKey } from "drizzle-orm/pg-core";
+
+import { pgTable, text, timestamp, boolean , pgEnum , primaryKey ,serial } from "drizzle-orm/pg-core";
 
 const timestamps = { 
   createdAt: timestamp("created_at").defaultNow().notNull(),
@@ -74,7 +75,7 @@ export const leadStatusEnum = pgEnum('lead_status' , ['Pending','Contacted','Res
 export const campaignStatusEnum     = pgEnum('campaign_status' , ['Draft','Active','Paused','Completed']) 
 
 export const lead = pgTable("lead", { 
-  id : text("id").primaryKey(), 
+  id : serial("id").primaryKey(), 
   full_name : text("name").notNull() , 
   linkedin_url : text("linkedin_url").notNull() , 
   job_title : text("job_title") , 
@@ -88,8 +89,8 @@ export const leadRelations = relations(lead, ({many}) => ( {
 }))
 
 export const campaign = pgTable("campaign" , { 
-  id : text("id").primaryKey() , 
-  name : text("name").notNull() , 
+  id : serial("id").primaryKey() , 
+  name : text("name").notNull().unique() , 
   description : text("description") , 
   status : campaignStatusEnum() , 
   ...timestamps
@@ -101,9 +102,9 @@ export const campaignRelations = relations(campaign,({many}) => ({
 
 export const campaignToLead = pgTable(
   'campaign_to_lead' , 
-  { 
-    campaignId : text('campaign_id').notNull().references(()=>campaign.id) , 
-    leadId : text('lead_id').notNull().references(()=>lead.id)
+  { id : serial("id") ,
+    campaignId : serial("campaign_id").notNull().references(()=>campaign.id) , 
+    leadId : serial("lead_id").notNull().references(()=>lead.id)
   } , 
   (t) => [primaryKey({columns:[t.leadId ,t.campaignId]})]
 )
