@@ -1,5 +1,5 @@
 {
-  "id": "28ab0670-5e2c-4ba4-8b5f-f1147d8aa77c",
+  "id": "e684c62d-becd-4511-a183-d4de5666541f",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -170,72 +170,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.campaign_to_lead": {
-      "name": "campaign_to_lead",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "serial",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "campaign_id": {
-          "name": "campaign_id",
-          "type": "serial",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "lead_id": {
-          "name": "lead_id",
-          "type": "serial",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "campaign_to_lead_campaign_id_campaign_id_fk": {
-          "name": "campaign_to_lead_campaign_id_campaign_id_fk",
-          "tableFrom": "campaign_to_lead",
-          "tableTo": "campaign",
-          "columnsFrom": [
-            "campaign_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        },
-        "campaign_to_lead_lead_id_lead_id_fk": {
-          "name": "campaign_to_lead_lead_id_lead_id_fk",
-          "tableFrom": "campaign_to_lead",
-          "tableTo": "lead",
-          "columnsFrom": [
-            "lead_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "no action",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "campaign_to_lead_lead_id_campaign_id_pk": {
-          "name": "campaign_to_lead_lead_id_campaign_id_pk",
-          "columns": [
-            "lead_id",
-            "campaign_id"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
     "public.lead": {
       "name": "lead",
       "schema": "",
@@ -270,12 +204,26 @@
           "primaryKey": false,
           "notNull": false
         },
+        "email": {
+          "name": "email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
         "status": {
           "name": "status",
           "type": "lead_status",
           "typeSchema": "public",
           "primaryKey": false,
-          "notNull": false
+          "notNull": false,
+          "default": "'Pending'"
+        },
+        "connected": {
+          "name": "connected",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
         },
         "created_at": {
           "name": "created_at",
@@ -290,6 +238,12 @@
           "primaryKey": false,
           "notNull": true,
           "default": "now()"
+        },
+        "campaign_id": {
+          "name": "campaign_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {},
@@ -518,9 +472,8 @@
       "schema": "public",
       "values": [
         "Pending",
-        "Contacted",
-        "Responsded",
-        "Converted"
+        "Converted",
+        "Declined"
       ]
     }
   },
