@@ -1,3 +1,4 @@
+import { Campaign } from "./Campaign"
 
 export type Lead  = { 
     id              : number , 
@@ -7,7 +8,7 @@ export type Lead  = {
     status          : string , 
     linkedin_url    : string , 
     connected       : boolean,
-    campaign_id     : string, 
-    campaign_name   : string, 
+    campaign_id     : string ,
+    campaign        : Campaign ,
     lastContactDate : string ,
 }

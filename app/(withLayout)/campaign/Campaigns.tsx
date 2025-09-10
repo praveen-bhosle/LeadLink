@@ -1,13 +1,18 @@
+"use client"
+
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsTrigger } from '@/components/ui/tabs';
 import { Campaign } from '@/types/Campaign';
 import { updateLeadData } from '@/utils/CampaigUtil';
 import { TabsList } from '@radix-ui/react-tabs';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import React, { useState } from 'react'
 const Campaigns = ({campaigns} : { campaigns : Campaign[] }) => {
 
 const [filter,setFilter] = useState('all') ; 
+
+const router = useRouter() ; 
 
 updateLeadData(campaigns) ; 
 
@@ -39,7 +44,7 @@ return (
         <TableBody>
           { campaigns.filter( (campaign) => filter === 'all' || filter === campaign.status)
                      .map((campaign,idx) => 
-                     <TableRow key={idx} className='text-center cursor-pointer hover:bg-[#E4E3E6]'> 
+                     <TableRow key={idx} className='text-center cursor-pointer hover:bg-[#E4E3E6]'   onClick={ () => router.push(`/camapign/${campaign.id}`)  }> 
                       <TableCell className='font-bold'>{campaign.name}</TableCell>
                       <TableCell>{campaign.status}</TableCell>
                       <TableCell>{campaign.total}</TableCell>
@@ -63,7 +68,7 @@ return (
                         <div className='flex justify-evenly text-xs '>  
                             <div className='flex gap-1 items-center '> 
                                 <Image src='tick.svg' width={15} height={15} alt='converted' /> 
-                                { campaign.converted}  
+                                { campaign.connected}  
                             </div>
                             <div className='flex gap-1 items-center'> 
                                 <Image src='responded.svg' width={15} height={15} alt='pending' /> 
